@@ -1,0 +1,678 @@
+<!doctype html>
+
+<html class="dark" lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>HEARTH &amp; FLAME | Real Pizza</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&amp;family=Inter:wght@400;500;600&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              error: "#ffb4ab",
+              "on-error-container": "#ffdad6",
+              "surface-container-highest": "#353534",
+              "on-surface": "#e5e2e1",
+              "primary-fixed": "#ffdcc3",
+              "tertiary-fixed": "#ffdea2",
+              "on-secondary-fixed": "#410007",
+              "on-tertiary-fixed": "#261900",
+              "on-primary-fixed": "#2f1500",
+              "on-primary-container": "#623200",
+              "primary-container": "#ff8c00",
+              "secondary-container": "#ad0224",
+              background: "#131313",
+              "tertiary-container": "#d9a100",
+              "inverse-surface": "#e5e2e1",
+              "inverse-primary": "#904d00",
+              "surface-dim": "#131313",
+              "primary-fixed-dim": "#ffb77d",
+              "surface-container-lowest": "#0e0e0e",
+              "surface-tint": "#ffb77d",
+              "inverse-on-surface": "#313030",
+              "on-secondary-container": "#ffb8b5",
+              "on-background": "#e5e2e1",
+              tertiary: "#fcbc05",
+              primary: "#ffb77d",
+              "on-secondary-fixed-variant": "#92001c",
+              "on-error": "#690005",
+              "on-primary-fixed-variant": "#6e3900",
+              "surface-variant": "#353534",
+              secondary: "#ffb3b1",
+              "on-tertiary-container": "#523b00",
+              "on-tertiary-fixed-variant": "#5c4200",
+              "secondary-fixed-dim": "#ffb3b1",
+              "on-primary": "#4d2600",
+              "outline-variant": "#564334",
+              "surface-bright": "#3a3939",
+              "secondary-fixed": "#ffdad8",
+              "tertiary-fixed-dim": "#fcbc05",
+              "on-surface-variant": "#ddc1ae",
+              "surface-container": "#201f1f",
+              "on-tertiary": "#402d00",
+              outline: "#a48c7a",
+              "surface-container-high": "#2a2a2a",
+              "on-secondary": "#680011",
+              "error-container": "#93000a",
+              "surface-container-low": "#1c1b1b",
+              surface: "#131313",
+            },
+            borderRadius: {
+              DEFAULT: "0.25rem",
+              lg: "0.5rem",
+              xl: "0.75rem",
+              full: "9999px",
+            },
+            spacing: {
+              sm: "12px",
+              xl: "64px",
+              "margin-desktop": "48px",
+              lg: "40px",
+              gutter: "20px",
+              md: "24px",
+              base: "8px",
+              "margin-mobile": "16px",
+              xs: "4px",
+            },
+            fontFamily: {
+              "headline-lg-mobile": ["Montserrat"],
+              "headline-lg": ["Montserrat"],
+              "label-sm": ["Inter"],
+              "display-lg": ["Montserrat"],
+              "body-md": ["Inter"],
+              "label-lg": ["Inter"],
+              "body-lg": ["Inter"],
+              "headline-md": ["Montserrat"],
+            },
+            fontSize: {
+              "headline-lg-mobile": [
+                "28px",
+                { lineHeight: "1.2", fontWeight: "700" },
+              ],
+              "headline-lg": ["32px", { lineHeight: "1.2", fontWeight: "700" }],
+              "label-sm": ["12px", { lineHeight: "1.2", fontWeight: "500" }],
+              "display-lg": [
+                "48px",
+                {
+                  lineHeight: "1.1",
+                  letterSpacing: "-0.02em",
+                  fontWeight: "800",
+                },
+              ],
+              "body-md": ["16px", { lineHeight: "1.6", fontWeight: "400" }],
+              "label-lg": [
+                "14px",
+                {
+                  lineHeight: "1.2",
+                  letterSpacing: "0.05em",
+                  fontWeight: "600",
+                },
+              ],
+              "body-lg": ["18px", { lineHeight: "1.6", fontWeight: "400" }],
+              "headline-md": ["24px", { lineHeight: "1.3", fontWeight: "700" }],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      @keyframes pulse-glow {
+        0% {
+          box-shadow: 0 0 0 0 rgba(255, 140, 0, 0.4);
+        }
+        70% {
+          box-shadow: 0 0 0 20px rgba(255, 140, 0, 0);
+        }
+        100% {
+          box-shadow: 0 0 0 0 rgba(255, 140, 0, 0);
+        }
+      }
+      .animate-pulse-glow {
+        animation: pulse-glow 2s infinite;
+      }
+      .glass-panel {
+        background: rgba(26, 26, 26, 0.7);
+        backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      .pizza-card:hover .pizza-img {
+        transform: scale(1.1) rotate(5deg);
+      }
+      .reveal {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: all 0.8s ease-out;
+      }
+      .reveal.active {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .orange-glow-hover:hover {
+        box-shadow: 0 0 30px rgba(255, 140, 0, 0.3);
+      }
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #131313;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #353534;
+        border-radius: 4px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #ff8c00;
+      }
+    </style>
+  </head>
+  <body class="bg-background text-on-background font-body-md overflow-x-hidden">
+    <!-- TopNavBar -->
+    <header
+      class="fixed top-0 w-full z-50 bg-background/80 backdrop-blur-md border-b border-white/10 flex justify-between items-center h-20 px-4 md:px-margin-desktop"
+    >
+      <div
+        class="font-display-lg text-headline-md tracking-tighter text-primary"
+      >
+        HEARTH &amp; FLAME
+      </div>
+      <nav class="hidden lg:flex gap-lg">
+        <a
+          class="text-on-surface-variant font-medium hover:text-primary transition-colors duration-200"
+          href="#"
+          >Menu</a
+        >
+        <a
+          class="text-on-surface-variant font-medium hover:text-primary transition-colors duration-200"
+          href="#"
+          >Our Story</a
+        >
+        <a
+          class="text-on-surface-variant font-medium hover:text-primary transition-colors duration-200"
+          href="#"
+          >Locations</a
+        >
+        <a
+          class="text-on-surface-variant font-medium hover:text-primary transition-colors duration-200"
+          href="#"
+          >Delivery</a
+        >
+      </nav>
+      <div class="flex items-center gap-md">
+        <button
+          class="text-on-surface-variant hover:text-primary relative group"
+        >
+          <span class="material-symbols-outlined text-headline-md"
+            >shopping_cart</span
+          >
+          <span
+            class="absolute -top-2 -right-2 bg-primary-container text-on-primary-container text-[10px] font-bold px-1.5 py-0.5 rounded-full"
+            >2</span
+          >
+        </button>
+        <button
+          class="hidden md:block bg-primary-container text-on-primary-container font-label-lg px-xl py-base rounded-lg hover:scale-105 active:scale-95 transition-all orange-glow-hover"
+        >
+          Order Now
+        </button>
+        <button class="lg:hidden text-primary">
+          <span class="material-symbols-outlined text-3xl">menu</span>
+        </button>
+      </div>
+    </header>
+    <main
+      class="pt-24 md:pt-32 pb-xl px-4 md:px-margin-desktop max-w-[1440px] mx-auto"
+    >
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-xl items-start">
+        <!-- Left Column: Hero Content & Menu -->
+        <div class="lg:col-span-7 space-y-xl">
+          <div class="reveal">
+            <h1
+              class="font-display-lg text-display-lg text-primary uppercase leading-none"
+            >
+              НАСТОЯЩАЯ ПИЦЦА
+            </h1>
+            <h2 class="font-headline-md text-headline-md text-secondary mt-2">
+              Чолпон-Ата – Бостери
+            </h2>
+            <p
+              class="font-body-lg text-body-lg text-on-surface-variant mt-4 max-w-lg"
+            >
+              Много сыра! Идеальный вкус! Прямо из каменной печи к вашему столу.
+            </p>
+          </div>
+          <!-- Pizza Menu Grid -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-md reveal">
+            <!-- Margherita -->
+            <div
+              class="pizza-card glass-panel p-md rounded-xl group transition-all duration-300 hover:border-primary/50 relative overflow-hidden"
+            >
+              <div class="flex justify-between items-start mb-md">
+                <div class="w-24 h-24 relative z-10">
+                  <img
+                    alt="Margherita"
+                    class="pizza-img w-full h-full object-contain transition-transform duration-500 drop-shadow-2xl"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuDoTQv19NFHT_-0x-Z9ZrXs9PMhBF7OcuRSJKZtJLsG5R-1hQLDerVor2Idg3Zc9lk-3BaExYd9xY3nh-bw4-H7G7hE5d3fP0ESxtKVnZvCd_auBr32QkTM84hjVXkuX7xBOMDR6Go2WjnVFWQDnoBloXgR7mXd2Pji2QCnxGQPiinUYPkhE5Dxj4scBwEjP-iELQmH6mObGUKavD-V9fMD3UEHGmkjhDSg3JVSmpiulGYQH5vyXmWzhA"
+                  />
+                </div>
+                <div class="text-right">
+                  <h3 class="font-headline-md text-body-lg text-primary">
+                    Margherita
+                  </h3>
+                  <p class="text-label-sm text-on-surface-variant">
+                    Classic Italian soul
+                  </p>
+                </div>
+              </div>
+              <div class="flex gap-xs mt-base">
+                <span
+                  class="material-symbols-outlined text-secondary text-sm"
+                  title="Fresh Basil"
+                  >eco</span
+                >
+                <span
+                  class="material-symbols-outlined text-secondary text-sm"
+                  title="Mozzarella"
+                  >water_drop</span
+                >
+                <span
+                  class="material-symbols-outlined text-secondary text-sm"
+                  title="Tomato Sauce"
+                  >restaurant</span
+                >
+              </div>
+              <button
+                class="mt-md w-full py-base border border-outline rounded-lg font-label-lg text-on-surface hover:bg-primary-container hover:text-on-primary-container hover:border-transparent transition-all"
+              >
+                Add to Cart
+              </button>
+            </div>
+            <!-- Pepperoni -->
+            <div
+              class="pizza-card glass-panel p-md rounded-xl group transition-all duration-300 hover:border-primary/50 relative overflow-hidden"
+            >
+              <div class="flex justify-between items-start mb-md">
+                <div class="w-24 h-24 relative z-10">
+                  <img
+                    alt="Pepperoni"
+                    class="pizza-img w-full h-full object-contain transition-transform duration-500 drop-shadow-2xl"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuBBYcOfnEttbTZWqnkSaz3qvFvAK4ecRRYiUDAPvsRdxj9w5TUw5Djhj0aOg_-fgMzGzzH7zZtTndHVuK6WTFBIuBOVCUpn2UN8zF6ZCPMR61lqDBDTclnxnKKsHHqBCRR1HAZTeIRje8OXKzl6Bkoz5TH_BDLw9dA5MOoeG5ioVNygvXiy7LhZR8ZqilUjLMPS9trrj3QJrmZRGfdFv5UWHf0X1VcMSXoiercekrw67mcx7vWhdJglWQ"
+                  />
+                </div>
+                <div class="text-right">
+                  <h3 class="font-headline-md text-body-lg text-primary">
+                    Pepperoni
+                  </h3>
+                  <p class="text-label-sm text-on-surface-variant">
+                    Spicy &amp; Crispy
+                  </p>
+                </div>
+              </div>
+              <div class="flex gap-xs mt-base">
+                <span
+                  class="material-symbols-outlined text-error text-sm"
+                  title="Spicy"
+                  >local_fire_department</span
+                >
+                <span
+                  class="material-symbols-outlined text-secondary text-sm"
+                  title="Mozzarella"
+                  >water_drop</span
+                >
+              </div>
+              <button
+                class="mt-md w-full py-base border border-outline rounded-lg font-label-lg text-on-surface hover:bg-primary-container hover:text-on-primary-container hover:border-transparent transition-all"
+              >
+                Add to Cart
+              </button>
+            </div>
+            <!-- Four Cheese -->
+            <div
+              class="pizza-card glass-panel p-md rounded-xl group transition-all duration-300 hover:border-primary/50 relative overflow-hidden"
+            >
+              <div class="flex justify-between items-start mb-md">
+                <div class="w-24 h-24 relative z-10">
+                  <img
+                    alt="Four Cheese"
+                    class="pizza-img w-full h-full object-contain transition-transform duration-500 drop-shadow-2xl"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuD7T24oKBaf2LTiC7RcnHMQBNUa_KbzJu7-v-NgXQkvFgTQqPoxENWsoxBpLpT8Jrj0zsyYiC81cgF7UY5Bz69fDDMvR2PX8aAPeerd6G6WSnSaMgAeej79rvpyfGr9gtUATOh6A6BzSewOG6MWUQidcyfMFS12YRFalDdvPUSlCL3x8Ab55_Npchnrq4yrcoQq1DvPPLJRF_J5UCuYWrUjYYlmiJt2XpEE6gG3xvKxUzAwuLbwCKuWWw"
+                  />
+                </div>
+                <div class="text-right">
+                  <h3 class="font-headline-md text-body-lg text-primary">
+                    Four Cheese
+                  </h3>
+                  <p class="text-label-sm text-on-surface-variant">
+                    Cheese lovers dream
+                  </p>
+                </div>
+              </div>
+              <div class="flex gap-xs mt-base">
+                <span
+                  class="material-symbols-outlined text-tertiary text-sm"
+                  title="Extra Cheese"
+                  >bakery_dining</span
+                >
+                <span
+                  class="material-symbols-outlined text-tertiary text-sm"
+                  title="Gorgonzola"
+                  >lens_blur</span
+                >
+              </div>
+              <button
+                class="mt-md w-full py-base border border-outline rounded-lg font-label-lg text-on-surface hover:bg-primary-container hover:text-on-primary-container hover:border-transparent transition-all"
+              >
+                Add to Cart
+              </button>
+            </div>
+            <!-- BBQ Chicken -->
+            <div
+              class="pizza-card glass-panel p-md rounded-xl group transition-all duration-300 hover:border-primary/50 relative overflow-hidden"
+            >
+              <div class="flex justify-between items-start mb-md">
+                <div class="w-24 h-24 relative z-10">
+                  <img
+                    alt="BBQ Chicken"
+                    class="pizza-img w-full h-full object-contain transition-transform duration-500 drop-shadow-2xl"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuB78GE6rBg7DWw8Qh7Vc9FZHBzx-1AGk5mi3ZnKVAIF6ZpE5F-thMTHm34dJ8mFB6SwCXgxM080YaWZLos3ZzNATf4pFmmK6w-o0kK1OpckH0c4t33MaZcz26CLtfpnG7FA_RjKK6aW02JOnIxOqG8HaNHHchEUNsNkcVwYENZoZttJHidOaI_GZMZ3CVlictoeaU0Aq8oi9Ax7qEWNSAjyg4EF3zZK0o7XmH2Zk38I5pt9uHN3mgZ81Q"
+                  />
+                </div>
+                <div class="text-right">
+                  <h3 class="font-headline-md text-body-lg text-primary">
+                    BBQ Chicken
+                  </h3>
+                  <p class="text-label-sm text-on-surface-variant">
+                    Smoky &amp; Sweet
+                  </p>
+                </div>
+              </div>
+              <div class="flex gap-xs mt-base">
+                <span
+                  class="material-symbols-outlined text-secondary text-sm"
+                  title="Smoked Chicken"
+                  >skillet</span
+                >
+                <span
+                  class="material-symbols-outlined text-error text-sm"
+                  title="Red Onion"
+                  >nutrition</span
+                >
+              </div>
+              <button
+                class="mt-md w-full py-base border border-outline rounded-lg font-label-lg text-on-surface hover:bg-primary-container hover:text-on-primary-container hover:border-transparent transition-all"
+              >
+                Add to Cart
+              </button>
+            </div>
+          </div>
+        </div>
+        <!-- Right Column: Interactive Visuals -->
+        <div class="lg:col-span-5 space-y-lg sticky top-32">
+          <!-- Main Visual & Size Selector -->
+          <div class="relative glass-panel rounded-xl overflow-hidden reveal">
+            <div class="absolute top-md left-md z-20">
+              <div
+                class="flex bg-surface-container rounded-full p-1 border border-white/5"
+              >
+                <button
+                  class="size-btn px-md py-1 rounded-full text-label-sm transition-all bg-primary-container text-on-primary-container font-bold"
+                  id="size-30"
+                  onclick="toggleSize(30)"
+                >
+                  30 cm
+                </button>
+                <button
+                  class="size-btn px-md py-1 rounded-full text-label-sm transition-all text-on-surface-variant"
+                  id="size-45"
+                  onclick="toggleSize(45)"
+                >
+                  45 cm
+                </button>
+              </div>
+            </div>
+            <div class="relative aspect-[1.34] overflow-hidden">
+              <img
+                alt="Cheese Pull"
+                class="w-full h-full object-cover transition-transform duration-700 scale-100"
+                id="main-visual"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuDX5BPzD80vxhpu8Yimawv-CM3OBiPQoEsq3ZmMc5CFZDUS2olsKsF48M2Yo-N_YOK9h9ACm6zh17-VSf-_bERjQT3PayGmAOS0cxcgH2lCY8kpzPZ0ZEToVKZSgBDSZNH7FDR2a98xz6mIEI2_dNiPDpiZKkbe9a6GtaJ7cjm2iMzHM3NPEPAvgM5SJbfhCVCsOf_fqFHWT-qDkwQVGr8Z0Fehf-tEpx6Zjua67lnF8pIfo5l0gWvOWQ"
+              />
+              <div
+                class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent"
+              ></div>
+            </div>
+            <div class="p-md relative -mt-xl">
+              <h3
+                class="font-headline-lg text-headline-lg text-primary-fixed drop-shadow-md"
+              >
+                Много сыра в каждом кусочке!
+              </h3>
+              <div class="flex gap-md mt-md">
+                <div class="flex items-center gap-xs text-on-surface-variant">
+                  <span
+                    class="material-symbols-outlined text-primary"
+                    style="font-variation-settings: &quot;FILL&quot; 1"
+                    >eco</span
+                  >
+                  <span class="font-label-sm">Organic Herbs</span>
+                </div>
+                <div class="flex items-center gap-xs text-on-surface-variant">
+                  <span
+                    class="material-symbols-outlined text-primary"
+                    style="font-variation-settings: &quot;FILL&quot; 1"
+                    >water_drop</span
+                  >
+                  <span class="font-label-sm">Extra Virgin Oil</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Oven Feature -->
+          <div class="grid grid-cols-2 gap-md reveal">
+            <div class="relative rounded-xl overflow-hidden aspect-video">
+              <img
+                alt="Wood-fired Oven"
+                class="w-full h-full object-cover"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuBN-tQ2G7xGDwsry2DCusVqwOD1oAxSvRpIhQXEH24hYspYJwBHBlziVP3BfOe9B4R8rS1-hZOM-VzCRELMSjoLaDqMzMlWKILwSJqkURX2g6wbJ1ojnOFjcESXMuAliAZbzm9a2_kLep-Sv9uL1C40E178StPPJaxvq06tyAdVSaU6JQP74UzoliYI2ehzHUCXD9lR07mshZ28ti6nO_sVa5Dp_TN3ElUmJitVlCOgpDtQaj7GcX7rlA"
+              />
+              <div
+                class="absolute inset-0 bg-black/40 flex items-center justify-center"
+              >
+                <div
+                  class="bg-primary-container text-on-primary-container text-[10px] font-bold uppercase tracking-widest px-md py-xs rounded-full border border-white/20"
+                >
+                  Traditional Oven
+                </div>
+              </div>
+            </div>
+            <div
+              class="flex flex-col justify-center glass-panel p-md rounded-xl border-l-4 border-primary"
+            >
+              <span
+                class="material-symbols-outlined text-primary text-4xl mb-base"
+                >favorite</span
+              >
+              <h4 class="font-headline-md text-body-lg text-on-surface">
+                Made with love
+              </h4>
+              <p class="text-label-sm text-on-surface-variant mt-xs">
+                Authentic stone baking technique for the perfect crust.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+    <!-- Footer Area -->
+    <footer
+      class="mt-xl bg-surface-container-lowest shadow-lg py-xl px-4 md:px-margin-desktop flex flex-col items-center"
+    >
+      <!-- Giant CTA -->
+      <div class="w-full max-w-4xl mb-xl">
+        <button
+          class="w-full py-xl bg-primary-container text-on-primary-container rounded-2xl font-display-lg text-display-lg uppercase tracking-tighter animate-pulse-glow transition-transform active:scale-95 group relative overflow-hidden"
+        >
+          <span class="relative z-10">Заказать сейчас</span>
+          <div
+            class="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-1000"
+          ></div>
+        </button>
+      </div>
+      <!-- Links & Info -->
+      <div
+        class="w-full grid grid-cols-1 md:grid-cols-3 gap-lg pt-xl border-t border-white/5"
+      >
+        <div class="flex flex-col items-center md:items-start">
+          <div class="font-headline-md text-headline-md text-on-surface mb-md">
+            HEARTH &amp; FLAME
+          </div>
+          <div
+            class="flex items-center gap-xs bg-secondary-container/20 text-secondary px-md py-1 rounded-full font-label-lg"
+          >
+            <span class="material-symbols-outlined text-sm">bolt</span>
+            Fast Delivery
+          </div>
+        </div>
+        <div class="flex flex-col items-center text-center">
+          <p class="text-on-surface font-headline-md text-body-lg">
+            0995 291 445
+          </p>
+          <p class="text-on-surface-variant font-body-md mt-base">
+            Чолпон-Ата – Бостери, ул. Кыргызская, 21
+          </p>
+        </div>
+        <div class="flex flex-col items-center md:items-end justify-center">
+          <div class="flex gap-md mb-md">
+            <a
+              class="text-on-surface-variant hover:text-primary transition-colors"
+              href="#"
+              ><span class="material-symbols-outlined">public</span></a
+            >
+            <a
+              class="text-on-surface-variant hover:text-primary transition-colors"
+              href="#"
+              ><span class="material-symbols-outlined">chat_bubble</span></a
+            >
+            <a
+              class="text-on-surface-variant hover:text-primary transition-colors"
+              href="#"
+              ><span class="material-symbols-outlined">alternate_email</span></a
+            >
+          </div>
+          <p class="text-label-sm text-on-surface-variant">
+            © 2024 HEARTH &amp; FLAME. CRAFTED FOR THE MIDNIGHT HEARTH.
+          </p>
+          <div class="flex gap-md mt-xs">
+            <a
+              class="text-label-sm text-on-surface-variant hover:text-primary"
+              href="#"
+              >Delivery Policy</a
+            >
+            <a
+              class="text-label-sm text-on-surface-variant hover:text-primary"
+              href="#"
+              >Privacy</a
+            >
+          </div>
+        </div>
+      </div>
+    </footer>
+    <script>
+      // Scroll Reveal logic
+      const reveals = document.querySelectorAll(".reveal");
+      const revealOnScroll = () => {
+        reveals.forEach((element) => {
+          const elementTop = element.getBoundingClientRect().top;
+          const windowHeight = window.innerHeight;
+          if (elementTop < windowHeight - 100) {
+            element.classList.add("active");
+          }
+        });
+      };
+
+      window.addEventListener("scroll", revealOnScroll);
+      window.addEventListener("load", revealOnScroll);
+
+      // Size Toggle Logic
+      const toggleSize = (size) => {
+        const btn30 = document.getElementById("size-30");
+        const btn45 = document.getElementById("size-45");
+        const mainImg = document.getElementById("main-visual");
+
+        if (size === 30) {
+          btn30.classList.add(
+            "bg-primary-container",
+            "text-on-primary-container",
+            "font-bold",
+          );
+          btn30.classList.remove("text-on-surface-variant");
+          btn45.classList.remove(
+            "bg-primary-container",
+            "text-on-primary-container",
+            "font-bold",
+          );
+          btn45.classList.add("text-on-surface-variant");
+          mainImg.classList.remove("scale-110");
+          mainImg.classList.add("scale-100");
+        } else {
+          btn45.classList.add(
+            "bg-primary-container",
+            "text-on-primary-container",
+            "font-bold",
+          );
+          btn45.classList.remove("text-on-surface-variant");
+          btn30.classList.remove(
+            "bg-primary-container",
+            "text-on-primary-container",
+            "font-bold",
+          );
+          btn30.classList.add("text-on-surface-variant");
+          mainImg.classList.add("scale-110");
+          mainImg.classList.remove("scale-100");
+        }
+      };
+
+      // Smooth Scroll
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          e.preventDefault();
+          document.querySelector(this.getAttribute("href")).scrollIntoView({
+            behavior: "smooth",
+          });
+        });
+      });
+
+      // Add to Cart Micro-interaction
+      document.querySelectorAll(".pizza-card button").forEach((btn) => {
+        btn.addEventListener("click", function () {
+          this.classList.add("scale-95");
+          const originalText = this.innerText;
+          this.innerText = "Added!";
+          this.classList.add("bg-secondary-container", "text-white");
+          setTimeout(() => {
+            this.classList.remove(
+              "scale-95",
+              "bg-secondary-container",
+              "text-white",
+            );
+            this.innerText = originalText;
+          }, 1000);
+        });
+      });
+    </script>
+  </body>
+</html>
